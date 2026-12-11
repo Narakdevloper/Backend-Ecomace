@@ -5,7 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use app\Models\Adress;
+
 class Order extends Model
 {
     protected $fillable = [
@@ -17,18 +17,22 @@ class Order extends Model
         'note',
     ];
 
-    protected $casts = [
-        'total_amount' => 'float',
-    ];
+    protected function casts(): array
+    {
+        return [
+            'total_amount' => 'float',
+        ];
+    }
 
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
     }
 
+    // The address table/model is spelled "Adress" in this project.
     public function address(): BelongsTo
     {
-        return $this->belongsTo(Adress::class);
+        return $this->belongsTo(Adress::class, 'address_id');
     }
 
     public function items(): HasMany

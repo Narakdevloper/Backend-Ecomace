@@ -3,69 +3,50 @@
 namespace App\Http\Controllers;
 
 use App\Models\Adress;
-use Illuminate\Http\Request;
 use App\Http\Requests\Address\StoreAddressRequest;
+
 class AdressController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
+
     public function index()
     {
-        $addresses=Adress::where('user_id', auth()->id())->get();
-        return response()->json($addresses,200);
+        $addresses = Adress::where('user_id', auth()->id())->get();
+        return response()->json($addresses, 200);
     }
 
     /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        //
-    }
-
-    /**
-     * Store a newly created resource in storage.
+     * POST /api/addresses
      */
     public function store(StoreAddressRequest $request)
     {
-        $data=$request->validated();
-        $address=Adress::create($data);
-        return response()->json($address, 200);
-        
+        $data = $request->validated();
+
+        $data['user_id'] = auth()->id();
+
+        $address = Adress::create($data);
+        return response()->json($address, 201);
     }
 
     /**
-     * Display the specified resource.
-     */
-    public function show(Adress $adress)
-    {
-        //
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(Adress $adress)
-    {
-        //
-    }
-
-    /**
-     * Update the specified resource in storage.
+     * PUT /api/addresses/{adress}
      */
     public function update(StoreAddressRequest $request, Adress $adress)
     {
-        $data=$request->validated();
+
+        abort_if($adress->user_id !== auth()->id(), 403, 'Forbidden');
+
+        $data = $request->validated();
+        unset($data['user_id']);
+
         $adress->update($data);
         return response()->json($adress, 200);
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
+
     public function destroy(Adress $adress)
     {
+        abort_if($adress->user_id !== auth()->id(), 403, 'Forbidden');
+
         $adress->delete();
         return response()->json(null, 204);
     }

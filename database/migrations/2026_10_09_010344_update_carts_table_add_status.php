@@ -6,21 +6,27 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
- public function up(): void
-{
-    Schema::create('carts', function (Blueprint $table) {
-        $table->id();
-        $table->foreignId('user_id')->constrained()->cascadeOnDelete();
-        $table->string('status')->default('active'); // active, checked_out
-        $table->timestamps();
-    });
-}
+    public function up(): void
+    {
+        if (!Schema::hasTable('carts')) {
+            Schema::create('carts', function (Blueprint $table) {
+                $table->id();
+                $table->foreignId('user_id')->constrained()->cascadeOnDelete();
+                $table->string('status')->default('active'); // active, checked_out
+                $table->timestamps();
+            });
+            return;
+        }
 
-public function down(): void
-{
-    Schema::dropIfExists('carts');
-}
+        if (!Schema::hasColumn('carts', 'status')) {
+            Schema::table('carts', function (Blueprint $table) {
+                $table->string('status')->default('active'); // active, checked_out
+            });
+        }
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('carts');
+    }
 };

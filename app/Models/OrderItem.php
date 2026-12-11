@@ -15,10 +15,13 @@ class OrderItem extends Model
         'price',
     ];
 
-    protected $casts = [
-        'quantity' => 'integer',
-        'price'    => 'float',
-    ];
+    protected function casts(): array
+    {
+        return [
+            'quantity' => 'integer',
+            'price'    => 'float',
+        ];
+    }
 
     public function order(): BelongsTo
     {

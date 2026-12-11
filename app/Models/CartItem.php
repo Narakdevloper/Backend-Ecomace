@@ -9,10 +9,13 @@ class CartItem extends Model
 {
     protected $fillable = ['cart_id', 'product_id', 'quantity', 'price'];
 
-    protected $casts = [
-        'quantity' => 'integer',
-        'price'    => 'float',
-    ];
+    protected function casts(): array
+    {
+        return [
+            'quantity' => 'integer',
+            'price'    => 'float',
+        ];
+    }
 
     public function cart(): BelongsTo
     {
