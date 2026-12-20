@@ -14,6 +14,8 @@ return [
     */
 
     'name' => env('APP_NAME', 'Laravel'),
+    'admin_contact_phone' => env('ADMIN_CONTACT_PHONE'),
+    'admin_telegram_url' => env('ADMIN_TELEGRAM_URL'),
 
     /*
     |--------------------------------------------------------------------------

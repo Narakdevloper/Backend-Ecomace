@@ -2,15 +2,15 @@
 
 namespace App\Models;
 
+use Database\Factories\ProductFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use App\Models\Categories;
 
 class Product extends Model
 {
-    /** @use HasFactory<\Database\Factories\ProductFactory> */
+    /** @use HasFactory<ProductFactory> */
     use HasFactory;
 
     protected $fillable = [
@@ -19,13 +19,30 @@ class Product extends Model
         'description',
         'price',
         'category_id',
+        'store_id',
         'image',
+        'is_available',
         'is_featured',
     ];
+
+    protected function casts(): array
+    {
+        return [
+            'is_available' => 'boolean',
+            'is_featured' => 'boolean',
+            'price' => 'float',
+            'stock' => 'integer',
+        ];
+    }
 
     public function category(): BelongsTo
     {
         return $this->belongsTo(Categories::class);
+    }
+
+    public function store(): BelongsTo
+    {
+        return $this->belongsTo(Store::class);
     }
 
     public function reviews(): HasMany
@@ -43,5 +60,10 @@ class Product extends Model
     public function orderItems(): HasMany
     {
         return $this->hasMany(OrderItem::class);
+    }
+
+    public function inventoryAdjustments(): HasMany
+    {
+        return $this->hasMany(InventoryAdjustment::class)->latest();
     }
 }

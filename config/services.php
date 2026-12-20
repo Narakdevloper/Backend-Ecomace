@@ -2,6 +2,16 @@
 
 return [
 
+    'payway' => [
+        'base_url' => env('PAYWAY_BASE', 'https://checkout-sandbox.payway.com.kh'),
+        'merchant_id' => env('PAYWAY_MERCHANT_ID'),
+        'api_key' => env('PAYWAY_API_KEY'),
+        'rsa_public_key' => env('PAYWAY_RSA_PUBLIC_KEY'),
+        'callback_url' => env('PAYWAY_CALLBACK_URL'),
+        'lifetime' => (int) env('PAYWAY_LIFETIME', 15),
+        'qr_image_template' => env('PAYWAY_QR_IMAGE_TEMPLATE', 'template3_color'),
+    ],
+
     /*
     |--------------------------------------------------------------------------
     | Third Party Services

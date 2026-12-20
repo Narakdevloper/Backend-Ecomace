@@ -2,11 +2,11 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Categories;
-use Illuminate\Http\Request;
 use App\Http\Requests\StoreCategoryRequest;
-use App\Http\Resources\CategoryResource;
 use App\Http\Requests\UpdateCategoryRequest;
+use App\Http\Resources\CategoryResource;
+use App\Models\Categories;
+
 class CategoriesController extends Controller
 {
     /**
@@ -14,7 +14,8 @@ class CategoriesController extends Controller
      */
     public function index()
     {
-        $categories=Categories::all();
+        $categories = Categories::all();
+
         return CategoryResource::collection($categories);
     }
 
@@ -31,8 +32,9 @@ class CategoriesController extends Controller
      */
     public function store(StoreCategoryRequest $request)
     {
-    $cate=categories::create($request->validated());
-    return new CategoryResource($cate);
+        $cate = Categories::create($request->validated());
+
+        return new CategoryResource($cate);
     }
 
     /**
@@ -57,6 +59,7 @@ class CategoriesController extends Controller
     public function update(UpdateCategoryRequest $request, Categories $categories)
     {
         $categories->update($request->validated());
+
         return new CategoryResource($categories);
     }
 
@@ -65,7 +68,11 @@ class CategoriesController extends Controller
      */
     public function destroy(Categories $categories)
     {
-       $categories->delete();
-       return response()->json(['message'=>'Category deleted successfully']);
+        if ($categories->products()->exists()) {
+            return response()->json(['message' => 'Move or delete this category’s products first.'], 409);
+        }
+        $categories->delete();
+
+        return response()->json(['message' => 'Category deleted successfully']);
     }
 }

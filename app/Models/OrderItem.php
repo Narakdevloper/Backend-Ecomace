@@ -10,16 +10,23 @@ class OrderItem extends Model
     protected $fillable = [
         'order_id',
         'product_id',
+        'store_id',
+        'store_name',
         'product_name',
         'quantity',
         'price',
+        'seller_status',
+        'commission_rate',
+        'commission_amount',
     ];
 
     protected function casts(): array
     {
         return [
             'quantity' => 'integer',
-            'price'    => 'float',
+            'price' => 'float',
+            'commission_rate' => 'float',
+            'commission_amount' => 'float',
         ];
     }
 
@@ -31,5 +38,15 @@ class OrderItem extends Model
     public function product(): BelongsTo
     {
         return $this->belongsTo(Product::class);
+    }
+
+    public function store(): BelongsTo
+    {
+        return $this->belongsTo(Store::class);
+    }
+
+    public function sellerOrder(): BelongsTo
+    {
+        return $this->belongsTo(SellerOrder::class);
     }
 }

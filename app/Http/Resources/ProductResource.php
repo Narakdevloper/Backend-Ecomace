@@ -14,6 +14,11 @@ class ProductResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
-        return parent::toArray($request);
+        $store = $this->store;
+
+        return array_merge(parent::toArray($request), [
+            'store_name' => $store?->name ?? 'Ecomace',
+            'store_photo_url' => $store?->photo_url,
+        ]);
     }
 }

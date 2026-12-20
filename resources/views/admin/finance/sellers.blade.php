@@ -1,0 +1,6 @@
+@extends('admin.layout')
+@section('title', 'Sellers & commission')
+@section('content')
+<div class="heading"><div><h1>Sellers &amp; commission</h1><div class="muted">Set the platform commission rate for future seller orders.</div></div></div>
+<section class="panel"><div class="table-wrap"><table><thead><tr><th>Store</th><th>Owner</th><th>Products</th><th>Commission rate</th><th>Save</th></tr></thead><tbody>@forelse($stores as $store)<tr><td>{{ $store->name }}<br><span class="muted">{{ $store->status }}</span></td><td>{{ $store->user?->name }}<br><span class="muted">{{ $store->user?->email }}</span></td><td>{{ $store->products_count }}</td><td>{{ number_format($store->commission_rate, 2) }}%</td><td><form method="post" action="{{ route('admin.sellers.commission', $store) }}">@csrf @method('PATCH')<div class="actions"><input class="field" type="number" name="commission_rate" min="0" max="50" step="0.01" value="{{ $store->commission_rate }}" required><button class="btn">Save rate</button></div></form></td></tr>@empty<tr><td colspan="5" class="muted">No stores have been approved yet.</td></tr>@endforelse</tbody></table></div><div class="pagination">{{ $stores->links() }}</div></section>
+@endsection

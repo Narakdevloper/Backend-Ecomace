@@ -1,0 +1,7 @@
+@extends('seller.layout')
+@section('title', 'Earnings & transactions')
+@section('content')
+<div class="heading"><div><h1>Earnings &amp; transactions</h1><div class="muted">Funds become available after the order is delivered and payment is settled.</div></div><a class="btn" href="{{ route('seller.payouts.index') }}">Request payout</a></div>
+<section class="grid"><div class="card stat"><small>Available balance</small><strong>${{ number_format($available, 2) }}</strong></div><div class="card stat"><small>Commission rate</small><strong>{{ number_format($store->commission_rate, 2) }}%</strong></div></section>
+<section class="panel"><h2>Seller ledger</h2><div class="table-wrap"><table><thead><tr><th>Date</th><th>Reference</th><th>Type</th><th>Description</th><th>Direction</th><th>Amount</th><th>State</th></tr></thead><tbody>@forelse($transactions as $transaction)<tr><td>{{ $transaction->created_at->format('M j, Y H:i') }}</td><td>{{ $transaction->reference }}</td><td>{{ str_replace('_', ' ', $transaction->kind) }}</td><td>{{ $transaction->description }}</td><td>{{ ucfirst($transaction->direction) }}</td><td>${{ number_format($transaction->amount, 2) }}</td><td><span class="badge {{ $transaction->status }}">{{ $transaction->status }}</span></td></tr>@empty<tr><td colspan="7" class="muted">No settled earnings yet.</td></tr>@endforelse</tbody></table></div><div class="pagination">{{ $transactions->links() }}</div></section>
+@endsection

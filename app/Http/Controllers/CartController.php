@@ -21,7 +21,7 @@ class CartController extends Controller
     {
         $data = $request->validate([
             'product_id' => 'required|integer|exists:products,id',
-            'quantity'   => 'sometimes|integer|min:1|max:99',
+            'quantity' => 'sometimes|integer|min:1|max:99',
         ]);
         $qty = $data['quantity'] ?? 1;
 
@@ -51,8 +51,8 @@ class CartController extends Controller
         } else {
             $cart->items()->create([
                 'product_id' => $product->id,
-                'quantity'   => $newQty,
-                'price'      => $product->price, // price when it was added
+                'quantity' => $newQty,
+                'price' => $product->price, // price when it was added
             ]);
         }
 
@@ -82,7 +82,7 @@ class CartController extends Controller
 
         $item->update([
             'quantity' => $data['quantity'],
-            'price'    => $product->price,
+            'price' => $product->price,
         ]);
 
         return $this->cartResponse($item->cart, 'Cart updated');
@@ -114,7 +114,7 @@ class CartController extends Controller
     {
         return Cart::firstOrCreate([
             'user_id' => $request->user()->id,
-            'status'  => 'active',
+            'status' => 'active',
         ]);
     }
 
@@ -137,32 +137,33 @@ class CartController extends Controller
     // here on the server from the product's real price — never trust the app.
     private function cartResponse(Cart $cart, string $message = 'OK', int $status = 200): JsonResponse
     {
-        $cart->load('items.product');
+        $cart->load('items.product.store');
 
         $items = $cart->items
             ->filter(fn ($item) => $item->product !== null)
             ->map(fn ($item) => [
-                'id'         => $item->id,
-                'quantity'   => $item->quantity,
-                'price'      => (float) $item->product->price,
+                'id' => $item->id,
+                'quantity' => $item->quantity,
+                'price' => (float) $item->product->price,
                 'line_total' => round($item->quantity * (float) $item->product->price, 2),
-                'product'    => [
-                    'id'    => $item->product->id,
-                    'name'  => $item->product->name,
+                'product' => [
+                    'id' => $item->product->id,
+                    'name' => $item->product->name,
                     'image' => $item->product->image,
                     'stock' => $item->product->stock,
+                    'store_name' => $item->product->store?->name ?? 'Ecomace',
                 ],
             ])
             ->values();
 
         return response()->json([
-            'status'  => true,
+            'status' => true,
             'message' => $message,
-            'cart'    => [
-                'id'          => $cart->id,
-                'items'       => $items,
+            'cart' => [
+                'id' => $cart->id,
+                'items' => $items,
                 'items_count' => $items->sum('quantity'),
-                'total'       => round($items->sum('line_total'), 2),
+                'total' => round($items->sum('line_total'), 2),
             ],
         ], $status);
     }
